@@ -486,6 +486,10 @@ static void VNCPointer(int buttons, int x, int y, rfbClientPtr client) {
 }
 
 static void VNCPointerNew(int buttons, int x, int y, CGPoint location, int diff, bool twas, bool tis) {
+    if ((diff & 0x20) != 0)
+        SendHIDEvent(IOHIDEventCreateKeyboardEvent(kCFAllocatorDefault, mach_absolute_time(), kHIDPage_Consumer, kHIDUsage_Csmr_VolumeIncrement, (buttons & 0x20) != 0, 0));
+    if ((diff & 0x40) != 0)
+        SendHIDEvent(IOHIDEventCreateKeyboardEvent(kCFAllocatorDefault, mach_absolute_time(), kHIDPage_Consumer, kHIDUsage_Csmr_VolumeDecrement, (buttons & 0x40) != 0, 0));
     if ((diff & 0x10) != 0)
         SendHIDEvent(IOHIDEventCreateKeyboardEvent(kCFAllocatorDefault, mach_absolute_time(), kHIDPage_Telephony, kHIDUsage_Tfon_Flash, (buttons & 0x10) != 0, 0));
     if ((diff & 0x04) != 0)
